@@ -2,6 +2,7 @@ import UIKit
 import React
 import React_RCTAppDelegate
 import ReactAppDependencyProvider
+import GoogleMaps
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -22,6 +23,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     reactNativeFactory = factory
 
     window = UIWindow(frame: UIScreen.main.bounds)
+
+    // Initialize Google Maps
+    GMSServices.provideAPIKey("AIzaSyAglx2yJ7MB1VWcRFgwFHYda3gvO88vex8")
 
     factory.startReactNative(
       withModuleName: "LiveEvents",
