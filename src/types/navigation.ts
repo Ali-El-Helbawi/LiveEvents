@@ -9,7 +9,6 @@ export type RootStackParamList = {
 };
 
 export type TabParamList = {
-  Search: undefined;
   EventsTab: NavigatorScreenParams<StackParamList>; // Tab contains the stack
   Favorites: undefined;
   Settings: undefined;

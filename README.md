@@ -279,7 +279,6 @@ LiveEvents/
 │   │   ├── EventsListScreen.tsx
 │   │   ├── EventDetailsScreen.tsx
 │   │   ├── FavoritesScreen.tsx
-│   │   ├── SearchScreen.tsx
 │   │   ├── SettingsScreen.tsx
 │   │   └── index.ts
 │   ├── store/              # Redux store configuration
@@ -503,9 +502,8 @@ The app uses **Redux Toolkit** with the following structure:
 ```text
 AppNavigator
 └── TabNavigator
-    ├── Search Tab (SearchScreen)
     ├── Events Tab (StackNavigator)
-    │   ├── EventsListScreen
+    │   ├── EventsListScreen (with integrated search)
     │   └── EventDetailsScreen
     ├── Favorites Tab (FavoritesScreen)
     └── Settings Tab (SettingsScreen)
@@ -530,15 +528,14 @@ AppNavigator
 
 ## 📱 Screens
 
-### 1. Search Screen
+### 1. Events List Screen
 
-- Search events by keyword
-- Filter by city
-- Real-time search with debouncing
-- Search history (if implemented)
-
-### 2. Events List Screen
-
+- **Integrated search box at the top** - Search events directly from the Events screen
+  - Search by keyword or city
+  - **Automatic debounced search** - Automatically searches 500ms after user stops typing (reduces API calls, no button needed)
+  - **Clear button (✕)** - Appears when there's text in the search box, allows quick clearing of search query
+  - Real-time input validation
+  - Search happens automatically as you type
 - **Scrollable FlatList** implementation for efficient rendering
 - Displays basic event information:
   - Event name
@@ -546,12 +543,13 @@ AppNavigator
   - Event image
   - Venue name
   - Category (genre/segment)
+- **Loading indicator** - Shows loading spinner when first searching for events
 - **Pagination with "load more on scroll"** - Automatically loads more events when scrolling to the bottom
 - **Pull-to-refresh** functionality
 - **Empty state handling** when no events are found
 - **Error state with retry** functionality for failed requests
 
-### 3. Event Details Screen
+### 2. Event Details Screen
 
 - **Full event information** including:
   - Event name and description
@@ -565,14 +563,15 @@ AppNavigator
 - **Favorite toggle** with smooth animations
 - Share functionality (if implemented)
 
-### 4. Favorites Screen
+### 3. Favorites Screen
 
-- List of saved favorite events
-- Remove favorites
-- Empty state when no favorites
-- Navigation to event details
+- **List of saved favorite events** - Displays all favorited events in a scrollable list
+- **Remove favorites** - Tap the heart icon on event cards to remove from favorites
+- **Empty state** - User-friendly message when no favorites are saved
+- **Navigation to event details** - Tap any favorite event to view full details
+- **Theme support** - Fully responsive to light/dark mode changes with real-time updates
 
-### 5. Settings Screen
+### 4. Settings Screen
 
 - Theme selection (Light/Dark/System)
 - App information

@@ -9,7 +9,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { TabParamList } from '../types/navigation';
 import { ROUTES } from '../store/routes';
-import { SearchScreen, FavoritesScreen, SettingsScreen } from '../screens';
+import { FavoritesScreen, SettingsScreen } from '../screens';
 import { StackNavigator } from './StackNavigator';
 import { useUnistyles } from 'react-native-unistyles';
 
@@ -138,25 +138,6 @@ export const TabNavigator: React.FC = () => {
         },
       }}
     >
-      <Tab.Screen
-        name={ROUTES.SEARCH}
-        component={SearchScreen}
-        options={{
-          tabBarLabel: 'Search',
-          tabBarIcon: ({ color, size, focused }) => (
-            <TabIcon
-              icon="🔍"
-              color={color}
-              size={size}
-              focused={focused}
-              tabKey={ROUTES.SEARCH}
-            />
-          ),
-          tabBarButton: props => (
-            <AnimatedTabButton {...props} tabKey={ROUTES.SEARCH} />
-          ),
-        }}
-      />
       <Tab.Screen
         name={ROUTES.EVENTS_TAB}
         component={StackNavigator}

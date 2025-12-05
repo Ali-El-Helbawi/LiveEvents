@@ -6,6 +6,7 @@ import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StyleSheet } from 'react-native-unistyles';
+import { useUnistyles } from 'react-native-unistyles';
 import { useAppSelector } from '../store';
 import { EventCard, EmptyState } from '../components';
 import { Event } from '../types/event';
@@ -19,6 +20,7 @@ type NavigationProp = CompositeNavigationProp<
 >;
 
 export const FavoritesScreen: React.FC = () => {
+  const { theme } = useUnistyles();
   const navigation = useNavigation<NavigationProp>();
   const favoriteEvents = useAppSelector(
     state => state.favorites.favoriteEvents,
@@ -44,7 +46,10 @@ export const FavoritesScreen: React.FC = () => {
 
   if (favoriteEvents.length === 0) {
     return (
-      <SafeAreaView style={styles.container} edges={['top']}>
+      <SafeAreaView
+        style={[styles.container, { backgroundColor: theme.colors.background }]}
+        edges={['top']}
+      >
         <EmptyState
           title="No Favorites Yet"
           message="Tap the heart icon on any event to add it to your favorites"
@@ -54,7 +59,10 @@ export const FavoritesScreen: React.FC = () => {
   }
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      edges={['top']}
+    >
       <FlatList
         data={favoriteEvents}
         renderItem={renderEvent}
