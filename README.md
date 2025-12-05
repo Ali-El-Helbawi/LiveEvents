@@ -15,6 +15,37 @@ LiveEvents is a cross-platform mobile application (iOS & Android) that allows us
 - Monitor network connectivity with offline support
 - Customize theme preferences (light, dark, or system)
 
+## 🎥 Demo Video
+
+**Demo Video Link** (Valid for 3 days from December 5, 2025): [Watch Demo](https://we.tl/t-lAVdIPTBva)
+
+This video demonstrates the app's features including search functionality, event details, favorites management, and theme switching.
+
+## 📸 Screenshots
+
+### Event Search & Discovery
+
+<p align="center">
+  <img src="screenshots/Event-Search-Light.png" alt="Event Search Light Mode" width="300" />
+  <img src="screenshots/Event-Search-Dark.png" alt="Event Search Dark Mode" width="300" />
+</p>
+
+### Event Details
+
+<p align="center">
+  <img src="screenshots/Event-Details-Light.png" alt="Event Details Light Mode" width="300" />
+  <img src="screenshots/Event-Details-1.png" alt="Event Details" width="300" />
+  <img src="screenshots/Click-Buy-Ticket.png" alt="Buy Ticket Feature" width="300" />
+  <img src="screenshots/Click-On-Map.png" alt="Map Location Feature" width="300" />
+</p>
+
+### Favorites
+
+<p align="center">
+  <img src="screenshots/Favorites-Light.png" alt="Favorites Light Mode" width="300" />
+  <img src="screenshots/Favorites-Dark.png" alt="Favorites Dark Mode" width="300" />
+</p>
+
 ## ✨ Features
 
 ### Core Functionality
@@ -311,6 +342,93 @@ LiveEvents/
 └── README.md
 ```
 
+## 🏗️ Architectural Decisions
+
+This section explains key architectural decisions made during development:
+
+### State Management: Redux Toolkit
+
+- **Decision**: Used Redux Toolkit instead of Context API or other state management solutions
+
+- **Rationale**:
+  - Provides predictable state management for complex app state
+  - RTK Query simplifies API calls with built-in caching and refetching
+  - Better developer experience with TypeScript support
+  - Easier to debug with Redux DevTools
+  - Persistence support via redux-persist for offline capabilities
+
+### Styling: React Native Unistyles
+
+- **Decision**: Used Unistyles instead of StyleSheet or styled-components
+
+- **Rationale**:
+  - Type-safe styling with TypeScript
+  - Built-in theme support for light/dark mode
+  - Better performance with runtime theme switching
+  - Cleaner API compared to traditional StyleSheet
+
+### Navigation: React Navigation v7
+
+- **Decision**: Used React Navigation with native stack and bottom tabs
+
+- **Rationale**:
+  - Industry standard for React Native navigation
+  - Native performance with native stack
+  - Deep linking support
+  - Type-safe navigation with TypeScript
+  - Excellent documentation and community support
+
+### API Integration: RTK Query
+
+- **Decision**: Used RTK Query for API calls instead of axios/fetch directly
+
+- **Rationale**:
+  - Automatic caching and cache invalidation
+  - Built-in loading and error states
+  - Reduces boilerplate code
+  - Seamless integration with Redux store
+  - Pagination support with merge strategies
+
+### Storage: React Native MMKV
+
+- **Decision**: Used MMKV instead of AsyncStorage
+
+- **Rationale**:
+  - 30x faster than AsyncStorage
+  - Synchronous API (no async/await needed)
+  - Smaller bundle size
+  - Better performance for frequent reads/writes (favorites, settings)
+
+### Search Implementation: Debounced Auto-Search
+
+- **Decision**: Implemented debounced search (500ms) with automatic triggering
+
+- **Rationale**:
+  - Reduces API calls while user is typing
+  - Better user experience (no need to press search button)
+  - Saves bandwidth and improves performance
+  - Clear button for quick reset
+
+### Component Architecture: Functional Components with Hooks
+
+- **Decision**: Used only functional components with React Hooks
+
+- **Rationale**:
+  - Modern React best practices
+  - Better code reusability with custom hooks
+  - Easier to test
+  - Better performance with React.memo, useCallback, useMemo
+
+### Testing Strategy: Jest + React Native Testing Library
+
+- **Decision**: Used Jest with React Native Testing Library
+
+- **Rationale**:
+  - Industry standard testing setup
+  - Focus on testing user behavior, not implementation
+  - Good TypeScript support
+  - Easy to mock Redux store and navigation
+
 ## 📋 Prerequisites
 
 Before you begin, ensure you have the following installed:
@@ -334,46 +452,82 @@ Before you begin, ensure you have the following installed:
 - Android SDK with API level 33+
 - Android Emulator or physical device
 
-## 🚀 Installation
+## 🚀 Installation & Setup
 
-### 1. Clone the Repository
+### Quick Start
+
+1. **Clone the repository**
+2. **Install dependencies** with `yarn install`
+3. **Configure API key** in `src/config/api.ts`
+4. **Run the app** with `yarn ios` or `yarn android`
+
+### Detailed Setup Instructions
+
+#### 1. Clone the Repository
 
 ```bash
 git clone <repository-url>
 cd LiveEvents
 ```
 
-### 2. Install Dependencies
+#### 2. Install Dependencies
 
 ```bash
 # Install JavaScript dependencies
 yarn install
 ```
 
-### 3. iOS Setup
+**Note**: This project uses **Yarn** as the package manager. Do not use `npm`.
+
+#### 3. iOS Setup
 
 ```bash
-# Install CocoaPods dependencies
+# Navigate to iOS directory
 cd ios
+
+# Install CocoaPods dependencies
 pod install
+
+# Return to project root
 cd ..
+
 ```
 
-### 4. Android Setup
+**Requirements:**
+
+- macOS with Xcode 14+ installed
+- CocoaPods installed (`sudo gem install cocoapods`)
+- iOS Simulator or physical device
+
+#### 4. Android Setup
 
 No additional setup required for Android. The project uses Gradle for dependency management.
 
-### 5. Configure API Key
+**Requirements:**
 
-1. Get your free Ticketmaster Discovery API key from [Ticketmaster Developer Portal](https://developer.ticketmaster.com/)
-2. Open `src/config/api.ts`
-3. Replace the placeholder API key with your actual key:
+- Android Studio with Android SDK
+- Java Development Kit (JDK) 17+
+- Android Emulator or physical device with USB debugging enabled
+
+#### 5. Configure API Key
+
+**Important**: The app requires a Ticketmaster Discovery API key to function.
+
+1. **Get your free API key**:
+
+   - Visit [Ticketmaster Developer Portal](https://developer.ticketmaster.com/)
+   - Sign up for a free account
+   - Create a new app to get your API key
+
+2. **Add API key to the project**:
+   - Open `src/config/api.ts`
+   - Replace the placeholder with your actual API key:
 
 ```typescript
 export const API_KEY = 'YOUR_API_KEY_HERE';
 ```
 
-Alternatively, you can use environment variables with `react-native-config` if preferred.
+**Alternative**: You can use environment variables with `react-native-config` if preferred for better security.
 
 ## 🏃 Running the App
 
